@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ultimate Creative Brief Generator</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f8f6f2;
+      color: #1c1c1c;
+      display: flex;
+      margin: 0;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    aside {
+      background: #d7efe0;
+      border-right: 3px solid #000;
+      width: 240px;
+      padding: 2rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    aside h1 {
+      font-weight: 700;
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+    }
+
+    aside button {
+      background: #fff;
+      border: 2px solid #000;
+      border-radius: 10px;
+      padding: 0.7rem 1rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    aside button:hover {
+      background: #000;
+      color: #fff;
+    }
+
+    /* Main area */
+    main {
+      flex: 1;
+      padding: 2rem 3rem;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+
+    section {
+      background: #fff;
+      border: 3px solid #000;
+      border-radius: 12px;
+      padding: 1.5rem 2rem;
+      margin-top: 1.5rem;
+      box-shadow: 5px 5px 0 #000;
+    }
+
+    button.main-btn {
+      background: #ffd966;
+      border: 2px solid #000;
+      border-radius: 10px;
+      padding: 0.8rem 1.5rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 1rem;
+    }
+
+    button.main-btn:hover {
+      background: #000;
+      color: #fff;
+    }
+
+    .brief-card {
+      background: #f3f1ee;
+      border: 2px solid #000;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-top: 1rem;
+      box-shadow: 3px 3px 0 #000;
+    }
+
+    .highlight {
+      background: #ffe599;
+      border-radius: 6px;
+      padding: 0 4px;
+      font-weight: 600;
+    }
+
+    .emoji-btn {
+      font-size: 1.5rem;
+      border: 2px solid #000;
+      border-radius: 10px;
+      background: #fff;
+      padding: 0.5rem 1rem;
+      margin: 0.2rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .emoji-btn:hover {
+      background: #ffd966;
+    }
+
+    .small {
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+
+  <aside>
+    <h1>🎨 BriefGen Pro</h1>
+    <button onclick="setMode('mood')">🎭 Mood-based</button>
+    <button onclick="setMode('constraint')">🧠 Constraint</button>
+    <button onclick="setMode('daily')">🕹️ Daily Challenge</button>
+    <button onclick="setMode('realworld')">🌍 Real-World Impact</button>
+    <button onclick="setMode('reverse')">🪞 Reverse Brief</button>
+    <button onclick="setMode('collab')">🧩 Collab Brief</button>
+    <button onclick="setMode('persona')">👤 Persona-based</button>
+  </aside>
+
+  <main>
+    <header>
+      <h2 id="modeTitle">Select a Brief Mode</h2>
+    </header>
+
+    <section id="generatorArea">
+      <p>Choose a mode from the left sidebar to start generating creative briefs!</p>
+    </section>
+  </main>
+
+  <script>
+    const generatorArea = document.getElementById("generatorArea");
+    const modeTitle = document.getElementById("modeTitle");
+
+    // Data pool
+    const moods = {
+      "🔥": "bold and energetic startup website",
+      "🌈": "playful colorful landing page",
+      "💼": "sleek corporate dashboard",
+      "🧊": "minimal calming interface"
+    };
+
+    const constraints = [
+      "Use only 2 colors.",
+      "Avoid using text; focus on visuals.",
+      "Make it accessible for color-blind users.",
+      "Design inspired by objects in your room.",
+      "All elements must be square-shaped."
+    ];
+
+    const realWorld = [
+      "Ocean cleanup campaign",
+      "Inclusive education website",
+      "Renewable energy awareness app",
+      "Mental health support platform",
+      "Plastic waste reduction project"
+    ];
+
+    const personas = [
+      "Startup Founder",
+      "High School Teacher",
+      "Digital Artist",
+      "Gamer",
+      "Environmentalist"
+    ];
+
+    const styles = ["Minimalist", "Retro", "Modern", "Playful", "Futuristic"];
+
+    function random(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function setMode(mode) {
+      generatorArea.innerHTML = "";
+      if (mode === "mood") {
+        modeTitle.textContent = "🎭 Mood-to-Brief Generator";
+        generatorArea.innerHTML = `
+          <p>Select your current creative mood:</p>
+          ${Object.keys(moods).map(e => `<button class='emoji-btn' onclick='generateMood("${e}")'>${e}</button>`).join('')}
+          <div id='briefOutput'></div>
+        `;
+      } else if (mode === "constraint") {
+        modeTitle.textContent = "🧠 Constraint Challenge Generator";
+        generatorArea.innerHTML = `
+          <button class='main-btn' onclick='generateConstraint()'>Generate Constraint Brief</button>
+          <div id='briefOutput'></div>
+        `;
+      } else if (mode === "daily") {
+        modeTitle.textContent = "🕹️ Daily Brief Challenge";
+        generatorArea.innerHTML = `
+          <button class='main-btn' onclick='generateDaily()'>Generate Today's Challenge</button>
+          <div id='briefOutput'></div>
+        `;
+      } else if (mode === "realworld") {
+        modeTitle.textContent = "🌍 Real-World Impact Brief";
+        generatorArea.innerHTML = `
+          <button class='main-btn' onclick='generateRealWorld()'>Generate Impact Brief</button>
+          <div id='briefOutput'></div>
+        `;
+      } else if (mode === "reverse") {
+        modeTitle.textContent = "🪞 Reverse Brief Generator";
+        generatorArea.innerHTML = `
+          <button class='main-btn' onclick='generateReverse()'>Generate Reverse Brief</button>
+          <div id='briefOutput'></div>
+        `;
+      } else if (mode === "collab") {
+        modeTitle.textContent = "🧩 Collab Brief Generator";
+        generatorArea.innerHTML = `
+          <button class='main-btn' onclick='generateCollab()'>Generate Designer + Dev Brief</button>
+          <div id='briefOutput'></div>
+        `;
+      } else if (mode === "persona") {
+        modeTitle.textContent = "👤 Persona-Based Brief Generator";
+        generatorArea.innerHTML = `
+          <button class='main-btn' onclick='generatePersona()'>Generate Persona Brief</button>
+          <div id='briefOutput'></div>
+        `;
+      }
+    }
+
+    // Generators
+    function generateMood(emoji) {
+      const output = document.getElementById("briefOutput");
+      const moodBrief = `
+        <div class='brief-card'>
+          <h3>Mood: ${emoji}</h3>
+          <p>Create a ${moods[emoji]} that reflects your current energy.</p>
+          <p><strong>Style:</strong> ${random(styles)}</p>
+        </div>
+      `;
+      output.innerHTML = moodBrief;
+    }
+
+    function generateConstraint() {
+      document.getElementById("briefOutput").innerHTML = `
+        <div class='brief-card'>
+          <h3>Creative Constraint Challenge</h3>
+          <p><strong>Rule:</strong> ${random(constraints)}</p>
+          <p><span class='small'>Use your creativity to adapt any project to this limitation.</span></p>
+        </div>
+      `;
+    }
+
+    function generateDaily() {
+      const topics = ["Redesign a login page", "Create a mobile app onboarding", "Design a logo animation", "Build a microsite for a festival"];
+      document.getElementById("briefOutput").innerHTML = `
+        <div class='brief-card'>
+          <h3>🎯 Today's Challenge</h3>
+          <p>${random(topics)} with style <span class='highlight'>${random(styles)}</span>.</p>
+          <p>⏰ Deadline: 24 hours</p>
+        </div>
+      `;
+    }
+
+    function generateRealWorld() {
+      const topic = random(realWorld);
+      document.getElementById("briefOutput").innerHTML = `
+        <div class='brief-card'>
+          <h3>${topic}</h3>
+          <p>Design a digital experience that raises awareness or solves a real-world issue related to <strong>${topic.toLowerCase()}</strong>.</p>
+          <p><strong>Style:</strong> ${random(styles)}</p>
+        </div>
+      `;
+    }
+
+    function generateReverse() {
+      const fakeResult = random(["Neon fitness app", "Vintage bookstore site", "Dark mode dashboard", "Gradient-heavy portfolio"]);
+      document.getElementById("briefOutput").innerHTML = `
+        <div class='brief-card'>
+          <h3>Final Design: ${fakeResult}</h3>
+          <p><strong>Now explain WHY it was created.</strong></p>
+          <p>Write the backstory and goal behind this design choice. Build the brief in reverse!</p>
+        </div>
+      `;
+    }
+
+    function generateCollab() {
+      document.getElementById("briefOutput").innerHTML = `
+        <div class='brief-card'>
+          <h3>Team Collaboration Brief</h3>
+          <p>👩‍🎨 <strong>Designer:</strong> Focus on storytelling, visual hierarchy, and emotional tone.</p>
+          <p>👨‍💻 <strong>Developer:</strong> Ensure animations run at 60fps, optimize image assets, and implement API-based dynamic content.</p>
+        </div>
+      `;
+    }
+
+    function generatePersona() {
+      const persona = random(personas);
+      document.getElementById("briefOutput").innerHTML = `
+        <div class='brief-card'>
+          <h3>Persona: ${persona}</h3>
+          <p>Create a digital product that fits the mindset and daily habits of a ${persona.toLowerCase()}.</p>
+          <p><strong>Style:</strong> ${random(styles)}</p>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
